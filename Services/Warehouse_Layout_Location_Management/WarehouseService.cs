@@ -20,15 +20,20 @@ public class WarehouseService : IWarehouseService
 
     {
 
-        return await _context.Warehouses
+        var warehouses = await _context.Warehouses
 
             .Include(w => w.Zones)
 
-            .Select(w => MapToResponseDto(w))
+            .ToListAsync();   // ✅ STEP 1: DB call
 
-            .ToListAsync();
+        return warehouses
+
+            .Select(w => MapToResponseDto(w)) // ✅ STEP 2: mapping in memory
+
+            .ToList();
 
     }
+
 
     public async Task<WarehouseResponseDto?> GetByIdAsync(int id)
 
